@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyhold layout directions</title>
+<meta name="claude:search" content="Three alternative layout directions for a mobile property management portal, each shown as two phone screens: a tenant home and a manager to-do screen. A photo-led black and white concierge style, a conversational timeline with an assistant composer, and a dark tile grid like a smart home app. Used to compare app design concepts side by side.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ECEEF2,#0C1020);--ink:light-dark(#141B2D,#E9ECF3);--soft:light-dark(#5B6478,#9AA3B8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{max-width:1240px;margin:0 auto;padding:36px 20px 8px}
+.intro h1{font-size:40px;line-height:1.05;margin:0 0 10px}
+.intro p{margin:0;color:var(--soft);max-width:62ch}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.jump a{padding:9px 16px;border-radius:999px;background:light-dark(#fff,#1a2238);color:inherit;text-decoration:none;font-weight:600;font-size:14px;min-height:40px}
+.dir{max-width:1240px;margin:0 auto;padding:40px 20px 20px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.dir{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}}
+.dir h2{font-size:30px;line-height:1.1;margin:0 0 8px}
+.dir .why{color:var(--soft);margin:0 0 12px}
+.dir ul{margin:0;padding-left:18px;font-size:15px}
+.dir li{margin:4px 0}
+.fit{margin-top:14px;font-size:14px;padding:12px 14px;border-radius:12px;background:light-dark(#fff,#1a2238)}
+.phones{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.ph{width:340px;max-width:100%;height:720px;border-radius:40px;overflow:hidden;position:relative;box-shadow:0 0 0 10px light-dark(#141B2D,#000),0 30px 60px -30px #0008;flex:none}
+.cap{text-align:center;font-size:14px;color:var(--soft);margin-top:20px}
+.sb{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;font-weight:600;border:0;font:inherit;font-weight:600}
+.note{max-width:1240px;margin:0 auto;padding:6px 20px 48px;font-size:13px;color:var(--soft)}
+</style>
+<header class="intro">
+  <h1 class="serif">Three other ways the portal could feel</h1>
+  <p>Same content as the current prototype, laid out three different ways. Each one shows the tenant home and the manager's day. Any of them can use any of the color palettes.</p>
+  <nav class="jump"><a href="#concierge">Concierge</a><a href="#timeline">Timeline</a><a href="#tiles">Tiles</a></nav>
+</header>
+
+<!-- ============ A. CONCIERGE ============ -->
+<style>
+.c{background:#fff;color:#111}
+.c .photo{height:330px;position:relative}
+.c .photo svg{width:100%;height:100%;display:block}
+.c .photo .over{position:absolute;inset:auto 0 0 0;padding:60px 22px 50px;background:linear-gradient(transparent,#000a);color:#fff}
+.c .photo .sb{position:absolute;top:0;left:0;right:0;color:#fff}
+.c .sheet{position:relative;margin-top:-26px;background:#fff;border-radius:26px 26px 0 0;padding:22px}
+.c .lbl{font-size:13px;color:#666}
+.c .amt{font-size:46px;line-height:1}
+.c .row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #eee;font-size:15px}
+.c .row b{font-weight:600}
+.c .row span{color:#666;font-size:14px}
+.c .k{background:#111;color:#fff}
+.c .tabbar{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:12px 0 22px;border-top:1px solid #eee;background:#fff;font-size:11px;color:#999}
+.c .tabbar span{display:grid;justify-items:center;gap:2px}
+.c .tabbar .on{color:#111}
+.c .mgr{padding:8px 22px}
+.c .mgr h3{font-size:40px;line-height:1.05;margin:18px 0 6px}
+.c .t{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid #eee}
+.c .t .tm{font-size:13px;color:#888;padding-top:2px}
+.c .t b{display:block;font-weight:600;font-size:15px}
+.c .t span{font-size:14px;color:#666}
+.c .t .a{margin-top:8px;display:flex;gap:8px}
+.c .t .a button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font:inherit;font-size:13px;font-weight:600}
+</style>
+<section class="dir" id="concierge">
+  <div>
+    <h2 class="serif">Concierge</h2>
+    <p class="why">Photo first, black and white, very few boxes. It feels like a luxury hotel app and matches the new harvinproperties.com.</p>
+    <ul><li>The tenant's own home fills the top of the screen</li><li>Hairline lists instead of cards</li><li>The manager's day reads like an agenda with times</li><li>Actions sit right on each row</li></ul>
+    <div class="fit"><b>Best for</b> high-end single-family rentals, where owners and tenants expect polish.</div>
+  </div>
+  <div>
+  <div class="phones">
+    <div class="ph c" aria-label="Concierge tenant home">
+      <div class="photo">
+        <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+        <svg viewBox="0 0 340 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="330" fill="#cfd8df"/><path d="M0 220 50 120l30 50 40-80 50 100 40-70 60 90 40-60 30 50v130H0z" fill="#59706a"/><rect x="80" y="160" width="180" height="120" fill="#f2f0ec"/><path d="M60 168 170 92l110 76z" fill="#2c2f33"/><rect x="152" y="215" width="36" height="65" fill="#2c2f33"/><rect x="98" y="190" width="34" height="30" fill="#ffe3a0"/><rect x="208" y="190" width="34" height="30" fill="#ffe3a0"/><rect y="280" width="340" height="50" fill="#62775a"/></svg>
+        <div class="over"><div style="font-size:13px;opacity:.85">Welcome home, Priya</div><div class="serif" style="font-size:30px;line-height:1.1">2214 Cedar Hollow Ln</div></div>
+      </div>
+      <div class="sheet">
+        <div class="lbl">January rent, due Jan 1</div>
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;margin:6px 0 18px"><div class="amt serif">$3,450</div><button class="btn k">Pay</button></div>
+        <div class="row"><div><b>Sign lease renewal</b><br><span>Owner signed Dec 16</span></div><span>Sign</span></div>
+        <div class="row"><div><b>Kitchen sink drips</b><br><span>Plumber Tue, Dec 23, 10 am</span></div><span>Scheduled</span></div>
+        <div class="row"><div><b>December rent</b><br><span>Paid Dec 1</span></div><span>$3,450</span></div>
+      </div>
+      <div class="tabbar"><span class="on">Home</span><span>Payments</span><span>Requests</span><span>Messages</span><span>More</span></div>
+    </div>
+    <div class="ph c" aria-label="Concierge manager day">
+      <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="mgr">
+        <div class="lbl">Friday, December 19</div>
+        <h3 class="serif">Six things today, Alex.</h3>
+        <div style="font-size:14px;color:#666;margin-bottom:12px">94% of rent collected · 36 of 38 units occupied</div>
+        <div class="t"><div class="tm">Now</div><div><b>Jordan Ellis is 5 days late</b><span>4410 SE 24th St · $4,600</span><div class="a"><button>Send reminder</button><button>Call</button></div></div></div>
+        <div class="t"><div class="tm">Now</div><div><b>Water heater needs owner approval</b><span>Mark Ellison · quote $1,840</span><div class="a"><button>Nudge owner</button></div></div></div>
+        <div class="t"><div class="tm">11 am</div><div><b>Check 3 Zelle payments</b><span>Marked sent by tenants</span></div></div>
+        <div class="t"><div class="tm">2 pm</div><div><b>Move-out inspection</b><span>1180 Elm Pl, Covington</span></div></div>
+      </div>
+      <div class="tabbar"><span class="on">Today</span><span>Portfolio</span><span>Work</span><span>Money</span><span>More</span></div>
+    </div>
+  </div>
+  <p class="cap">Tenant home · manager's day</p>
+  </div>
+</section>
+
+<!-- ============ B. TIMELINE ============ -->
+<style>
+.tl{background:#F4F5F7;color:#151a26}
+.tl .hd{padding:6px 20px 10px;display:flex;justify-content:space-between;align-items:center}
+.tl .hd b{font-size:22px}
+.tl .ava{width:34px;height:34px;border-radius:50%;background:#2F6FD6;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.tl .feed{padding:0 16px 0 16px;position:relative}
+.tl .day{font-size:13px;font-weight:700;color:#5b6478;margin:12px 0 8px 30px}
+.tl .ev{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;margin-bottom:10px;position:relative}
+.tl .ev::before{content:"";position:absolute;left:10px;top:24px;bottom:-14px;width:2px;background:#dde1e8}
+.tl .ev:last-child::before{display:none}
+.tl .dot{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #c6ccd6;margin-top:10px}
+.tl .dot.hot{border-color:#2F6FD6;background:#2F6FD6;box-shadow:0 0 0 4px #2F6FD622}
+.tl .card{background:#fff;border-radius:16px;padding:12px 14px;font-size:14.5px}
+.tl .card b{display:block;font-size:15px}
+.tl .card span{color:#5b6478;font-size:13.5px}
+.tl .card .a{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tl .card .a button{min-height:34px;padding:0 13px;border-radius:999px;border:0;background:#2F6FD6;color:#fff;font:inherit;font-size:13px;font-weight:600}
+.tl .card .a button.g{background:#eef1f6;color:#151a26}
+.tl .card.bot{background:#e7eefc}
+.tl .compose{position:absolute;left:12px;right:12px;bottom:18px;display:flex;align-items:center;gap:10px;background:#151a26;color:#c7cedd;border-radius:20px;padding:12px 14px;font-size:14.5px}
+.tl .compose .go{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#2F6FD6;display:grid;place-items:center;color:#fff}
+.tl .chips{display:flex;gap:6px;position:absolute;left:12px;right:12px;bottom:76px;overflow:hidden}
+.tl .chips span{flex:none;padding:7px 12px;border-radius:999px;background:#fff;font-size:13px;font-weight:600;box-shadow:0 1px 0 #0000000d}
+</style>
+<section class="dir" id="timeline">
+  <div>
+    <h2 class="serif">Timeline</h2>
+    <p class="why">Everything that happens at a home shows up as one feed, like a messaging app. At the bottom is a single box where you can ask a question or make a request, so the assistant is built in from the start.</p>
+    <ul><li>No menus to learn: rent, repairs and messages appear in time order</li><li>Every item can be acted on right there in the feed</li><li>The assistant's answers sit in the same feed</li><li>Navigation shrinks to one box at the bottom</li></ul>
+    <div class="fit"><b>Best for</b> tenants and owners who open the app twice a month and should never have to look for anything.</div>
+  </div>
+  <div>
+  <div class="phones">
+    <div class="ph tl" aria-label="Timeline tenant home">
+      <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="hd"><b>Cedar Hollow</b><div class="ava">PR</div></div>
+      <div class="feed">
+        <div class="day">Coming up</div>
+        <div class="ev"><div class="dot hot"></div><div class="card"><b>January rent · $3,450</b><span>Due Jan 1 · autopay is off</span><div class="a"><button>Pay now</button><button class="g">Turn on autopay</button></div></div></div>
+        <div class="ev"><div class="dot"></div><div class="card"><b>Plumber visit</b><span>Tue, Dec 23 · 10 am to noon · Cascade Plumbing</span></div></div>
+        <div class="day">This week</div>
+        <div class="ev"><div class="dot hot"></div><div class="card"><b>Lease renewal is ready to sign</b><span>$3,550/mo from Mar 1 · owner signed</span><div class="a"><button>Review and sign</button></div></div></div>
+        <div class="ev"><div class="dot"></div><div class="card bot"><b>What changed in the renewal</b><span>Rent goes up 2.9%. One new clause: you pay for gutter cleaning once a year.</span></div></div>
+      </div>
+      <div class="chips"><span>Report a repair</span><span>Can I get a pet?</span><span>Receipts</span></div>
+      <div class="compose"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 4.2 2.4 6 6.5 6.5-4.1.6-5.9 2.4-6.5 6.5-.6-4.1-2.4-5.9-6.5-6.5C9.6 9 11.4 7.2 12 3z"/></svg>Ask or request anything<span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+    </div>
+    <div class="ph tl" aria-label="Timeline manager day">
+      <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="hd"><b>Today</b><div class="ava">AM</div></div>
+      <div class="feed">
+        <div class="ev"><div class="dot"></div><div class="card bot"><b>Morning brief</b><span>2 rents late, 1 emergency waiting on an owner, 7 new leads at Pine Crest. Rent collected is 94%.</span></div></div>
+        <div class="day">Needs you</div>
+        <div class="ev"><div class="dot hot"></div><div class="card"><b>Jordan Ellis · 5 days late</b><span>4410 SE 24th St · $4,600</span><div class="a"><button>Send drafted reminder</button><button class="g">Edit</button></div></div></div>
+        <div class="ev"><div class="dot hot"></div><div class="card"><b>Water heater · emergency</b><span>Waiting on Mark Ellison for 2 days</span><div class="a"><button>Nudge owner</button><button class="g">Call</button></div></div></div>
+        <div class="ev"><div class="dot"></div><div class="card"><b>3 Zelle payments to verify</b><span>$7,325 total</span><div class="a"><button>Verify all</button></div></div></div>
+      </div>
+      <div class="chips"><span>New work order</span><span>Who is late?</span><span>Draft listing</span></div>
+      <div class="compose"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 4.2 2.4 6 6.5 6.5-4.1.6-5.9 2.4-6.5 6.5-.6-4.1-2.4-5.9-6.5-6.5C9.6 9 11.4 7.2 12 3z"/></svg>Ask, search or create<span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+    </div>
+  </div>
+  <p class="cap">Tenant home · manager's day</p>
+  </div>
+</section>
+
+<!-- ============ C. TILES ============ -->
+<style>
+.tg{background:#15171c;color:#f1f2f5}
+.tg .hd{padding:8px 20px 14px}
+.tg .hd small{color:#8d93a1;font-size:13px}
+.tg .hd b{display:block;font-size:26px;line-height:1.15}
+.tg .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 14px}
+.tg .tile{border-radius:22px;padding:14px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;background:#23262e}
+.tg .tile.w{grid-column:span 2}
+.tg .tile small{font-size:13px;color:#ffffffb0}
+.tg .tile .v{font-size:32px;line-height:1}
+.tg .tile b{font-size:15px}
+.tg .rent{background:#E8C66A;color:#1d1a10}.tg .rent small{color:#1d1a10a0}
+.tg .fix{background:#3E7C6B}
+.tg .lease{background:#5B5FC7}
+.tg .late{background:#D2553F}
+.tg .ring{width:58px;height:58px}
+.tg .pill{align-self:flex-start;background:#0003;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.tg .rent .pill{background:#1d1a10;color:#E8C66A}
+.tg .bars{display:flex;gap:3px;align-items:end;height:36px}
+.tg .bars i{flex:1;background:#ffffff55;border-radius:3px}
+.tg .dock{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px;background:#2b2e37;border-radius:999px;padding:6px}
+.tg .dock span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#8d93a1}
+.tg .dock span.on{background:#f1f2f5;color:#15171c}
+</style>
+<section class="dir" id="tiles">
+  <div>
+    <h2 class="serif">Tiles</h2>
+    <p class="why">A dark home screen made of colored tiles in a few sizes, like the Apple Home app. Each color always means the same thing: gold for money, green for repairs, violet for leases, red for anything urgent.</p>
+    <ul><li>You can read the screen at a glance and tap straight into a tile</li><li>Users could rearrange or hide tiles later</li><li>A floating dock replaces the full tab bar</li><li>The same tiles work as iPhone home screen widgets</li></ul>
+    <div class="fit"><b>Best for</b> managers and investors who check numbers every day and like a dashboard.</div>
+  </div>
+  <div>
+  <div class="phones">
+    <div class="ph tg" aria-label="Tiles tenant home">
+      <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="hd"><small>2214 Cedar Hollow Ln</small><b>Hi Priya</b></div>
+      <div class="grid">
+        <div class="tile rent w"><small>January rent · due in 13 days</small><div style="display:flex;justify-content:space-between;align-items:end"><div class="v serif" style="font-size:44px">$3,450</div><span class="pill">Pay</span></div></div>
+        <div class="tile lease"><small>Lease</small><b>Renewal ready to sign</b><span class="pill">Sign</span></div>
+        <div class="tile fix"><small>Repair</small><b>Plumber Tue 10 am</b><span class="pill">Details</span></div>
+        <div class="tile"><small>Messages</small><div class="v serif">1</div><b>New from Alex</b></div>
+        <div class="tile"><small>Paid this year</small><div class="v serif">$41.4k</div><div class="bars"><i style="height:60%"></i><i style="height:60%"></i><i style="height:60%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:60%"></i></div></div>
+      </div>
+      <div class="dock"><span class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.4 6 6.5 6.5-4.1.6-5.9 2.4-6.5 6.5-.6-4.1-2.4-5.9-6.5-6.5C9.6 9 11.4 7.2 12 3z"/></svg></span></div>
+    </div>
+    <div class="ph tg" aria-label="Tiles manager day">
+      <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="hd"><small>Friday, Dec 19 · 38 units</small><b>Portfolio</b></div>
+      <div class="grid">
+        <div class="tile rent w"><small>Rent collected in December</small><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="v serif" style="font-size:44px">94%</div><small>$118,240 of $125,790</small></div><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#1d1a1030" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#1d1a10" stroke-width="5" stroke-dasharray="88.6 94.2" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg></div></div>
+        <div class="tile late"><small>Late rent</small><div class="v serif">2</div><b>$7,550 open</b></div>
+        <div class="tile fix"><small>Work orders</small><div class="v serif">9</div><b>1 emergency</b></div>
+        <div class="tile"><small>Vacant</small><div class="v serif">2</div><b>7 new leads</b></div>
+        <div class="tile lease"><small>Leases ending</small><div class="v serif">5</div><b>in 60 days</b></div>
+      </div>
+      <div class="dock"><span class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.4-.4-2.3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.4 6 6.5 6.5-4.1.6-5.9 2.4-6.5 6.5-.6-4.1-2.4-5.9-6.5-6.5C9.6 9 11.4 7.2 12 3z"/></svg></span></div>
+    </div>
+  </div>
+  <p class="cap">Tenant home · manager's day</p>
+  </div>
+</section>
+<p class="note">All names, addresses and figures are sample data.</p>
+</body>
+</html>
