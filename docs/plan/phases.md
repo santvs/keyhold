@@ -2,7 +2,7 @@
 
 Keyhold is built in five phases. Each phase ends at a gate that must pass before the next one starts, so every money flow is proven on Evergreen Rentals' own homes before outside customers pay for it.
 
-Architecture: [docs/architecture.md](../architecture.md). Visual direction: [docs/design](../design) (the hybrid dashboard, `01-portal-hybrid-dashboard.html`, is the chosen design; `02-marketing-home.html` is the public site).
+Legacy feature audit: [legacy-audit.md](legacy-audit.md). Architecture: [docs/architecture.md](../architecture.md). Visual direction: [docs/design](../design) (the hybrid dashboard, `01-portal-hybrid-dashboard.html`, is the chosen design; `02-marketing-home.html` is the public site).
 
 ## How every phase is built
 
@@ -59,24 +59,27 @@ Part time, roughly double the lengths.
 
 | Module | Work | Legacy source to reuse |
 | --- | --- | --- |
-| Portfolio | Properties and units with listing details, owners and ownership shares | `models/PropertyListing.js`, `routes/properties.js`, `routes/admin/properties.js`, `landlords.js` |
+| Portfolio | Properties and units with listing details, photos, owners and ownership shares; rent status and recurring fee schedule per property | `models/PropertyListing.js`, `routes/properties.js`, `routes/admin/properties.js`, `landlords.js` |
 | Residents | Tenants, households, occupants, invites | `models/Tenant.js`, `routes/admin/tenants.js`, `lib/inviteUser.js` |
-| Leasing (basic) | Lease records, parties, fee terms synced to charges | `lib/leaseParties.js`, `lib/leaseFeeSync.js`, `models/LeaseDocument.js` |
+| Leasing (basic) | Lease records, parties, fee terms synced to charges, with a review step when a lease change conflicts with the tenant record | `lib/leaseParties.js`, `lib/leaseFeeSync.js`, `models/LeaseDocument.js` |
 | Rent charges | Monthly charge generation, grace periods, late fees (flat or percent), recurring fees | `lib/rentSchedule.js` (ported to integer cents, no hard coded 2027 end date, organization time zone) |
-| Ledger | Double entry journal; the 15 transaction types become posting templates; void by reversing entry | `models/LedgerTransaction.js`, `routes/ledger.js` |
-| Payments | Stripe Connect accounts per organization; bank and card rent payments; webhooks with idempotency; pending manual payments (Zelle, check) to verify | `routes/payments.js`, `PendingPaymentsPanel.jsx` |
+| Ledger | Double entry journal; the 16 transaction types become posting templates; void by reversing entry; batch entries with several line items; drafts and clone; reconciliation of expected vs collected rent | `models/LedgerTransaction.js`, `routes/ledger.js` |
+| Payments | Stripe Connect accounts per organization; bank and card rent payments; webhooks with idempotency; tenant autopay; pending manual payments (Zelle, check) to verify | `routes/payments.js`, `PendingPaymentsPanel.jsx` |
 | Maintenance | Requests with photos, status flow, vendors, receipts | `models/MaintenanceRequest.js`, `lib/maintenanceReceipts.js`, `routes/admin/maintenance.js` |
 | Messaging | Threads, messages, unread counts | `models/Message.js`, `routes/messages.js`, `MessagesPanel.jsx` |
 | Documents | Uploads to Tigris with signed links; visibility to owner and tenant | `lib/storage.js`, `lib/storageKey.js`, `routes/imageProxy.js` |
-| Notifications | Rent upcoming and overdue reminders, rent paid confirmation; per property toggles | `jobs/rentReminders.js`, `lib/rentPaidNotification.js`, `utils/email.js` |
+| Notifications | Rent upcoming and overdue reminders, rent paid confirmation; per property toggles; delivery log per email | `jobs/rentReminders.js`, `lib/rentPaidNotification.js`, `utils/email.js` |
 | Worker | BullMQ worker, outbox table, scheduled jobs | `jobs/rentReminders.js` |
+| Sign in | Managed auth provider (moved up from Phase 3, since real tenants pay in this phase): sign in, sign out, forgot and reset password, change password, forced change on first sign in, invites | `routes/auth.js`, `ResetPasswordPage.jsx`, `ChangePasswordPanel.jsx`, `ForceChangePasswordModal.jsx` |
+| Accounts | Profile editing; managers change a user's role, deactivate them or send a password reset | `owner PUT /me`, `manager PUT /users/:id/role`, `/active`, `POST /reset-user-password` |
+| Tenant statement | Statement of charges and payments as a PDF | `TenantFinancialsPanel.jsx`, `tenant POST /reports/preview` |
 | Portal | Tenant and landlord screens and tiles from the hybrid design: rent due, pay sheet, repairs, messages, ledger, late rent, pending payments | `TenantDashboard.jsx`, `OwnerPortal.jsx`, `ManagerPortal.jsx` |
 
 **Not carried over:** bank account and routing numbers stored on `User` (Stripe holds these now); base64 files in MongoDB; the manual payment handles move to a separate payment settings table.
 
 **Tests:** rent schedule matches the legacy app's current output for every existing tenant; every ledger template balances; duplicate Stripe webhooks post once; reminders never send twice for the same month; end to end: tenant pays rent, ledger posts, receipt sends, dashboard tile updates.
 
-**Gate:** Evergreen Rentals collects one full month of rent in Keyhold, and the ledger matches the bank deposit.
+**Gate:** the pilot customer collects one full month of rent in Keyhold, and the ledger matches the bank deposit.
 
 ---
 
@@ -86,13 +89,13 @@ Part time, roughly double the lengths.
 
 | Module | Work | Legacy source to reuse |
 | --- | --- | --- |
-| Owner portal | Owner dashboard tiles, properties, approvals of repair quotes | `OwnerPortal.jsx`, `routes/owner.js` |
-| Statements | Monthly owner statements with management fee, reserves, net to owner | `models/MonthlyStatement.js`, `rebuildStatement()` in `routes/ledger.js`, `OwnerFinancePanel.jsx` |
+| Owner portal | Owner dashboard tiles, properties, approvals of repair quotes; assigning a manager, owner invites and portal access | `OwnerPortal.jsx`, `routes/owner.js` |
+| Statements | Monthly owner statements with management fee, reserves, net to owner; lock and unlock; annual report for taxes; emailed to owners; the manager's own fee income | `models/MonthlyStatement.js`, `rebuildStatement()` in `routes/ledger.js`, `OwnerFinancePanel.jsx` |
 | Payouts | Owner payouts through Stripe Connect on a chosen day | `routes/admin/transfer.js`, `TransferPanel.jsx` |
 | Management agreements | Fee percentages, leasing fee, maintenance approval limit per property | `AgreementSchema` in `PropertyListing.js` |
-| Lease builder | Templates, generation, PDF, renewals | `lib/leaseGenerator.js`, `leaseHtmlGenerator.js`, `leasePdfPipeline.js`, `leaseTemplateDefaults.js`, `LeaseBuilderPanel.jsx` |
+| Lease builder | Templates (upload your own, preview, reset, set default, sanitized HTML), generation, PDF, renewals; send, clone, void, signed copies for every party | `lib/leaseGenerator.js`, `leaseHtmlGenerator.js`, `leasePdfPipeline.js`, `leaseTemplateDefaults.js`, `LeaseBuilderPanel.jsx` |
 | Contracts and e signatures | Contract builder, signing flow, signature certificate | `lib/contractGenerator.js`, `contractPdfPipeline.js`, `signatureCertificate.js`, `routes/sign.js`, `contractSign.js` |
-| Inspections | Inspection builder with offline drafts, photo AI notes, PDF | `InspectionReportBuilder.jsx`, `inspectionStorage.js`, `lib/inspectionPdfGenerator.js`, `inspectionPhotoAI.js` |
+| Inspections | Inspection builder with offline drafts, photo AI notes, PDF; publish, send and a share link | `InspectionReportBuilder.jsx`, `inspectionStorage.js`, `lib/inspectionPdfGenerator.js`, `inspectionPhotoAI.js` |
 | Team | Staff members with roles inside a manager organization | `ManagerUsersPanel.jsx` |
 
 **Tests:** statements equal the sum of ledger lines; payouts never exceed the owner's available balance; signing produces a tamper evident certificate; owners see only their own properties.
@@ -110,10 +113,11 @@ Part time, roughly double the lengths.
 | Marketing site | `apps/site` from `docs/design/02-marketing-home.html`; plans and price calculator | design file |
 | Sign up and onboarding | Four step sign up, getting started checklist, help center | hybrid prototype |
 | Subscriptions | Stripe Billing: Solo (free), Landlord, Portfolio, Manager (metered by home count); entitlements; trials | pricing decisions |
-| Auth provider | Replace development tokens with a managed provider (organizations, invites, MFA) | n/a |
+| Auth hardening | MFA and single sign on on top of the Phase 1 provider | n/a |
 | Imports | Spreadsheet import; one time migration of the pilot customer's MongoDB data | `scripts/migrateProperties.js`, `auditDB.js` for checks |
 | AI assistant | Repair triage, drafted reminders, lease summaries, morning brief, Ask Keyhold, usage limits | `lib/templateAI.js`, `inspectionPhotoAI.js` |
 | Mobile | Installable web app, push notifications | n/a |
+| Add a home by address | Address suggestions, details filled in, rent estimate; AI listing description; light and dark theme | `routes/propertyLookup.js` (OpenStreetMap, RentCast), `PropertyLookupPanel.jsx`, `generate-description`, `ThemeSwitcher.jsx` |
 
 **Tests:** sign up to first rent payment end to end; plan limits enforced; AI tools refuse data outside the caller's organization.
 
@@ -123,4 +127,4 @@ Part time, roughly double the lengths.
 
 ## Phase 4: Scale
 
-Driven by load and customer requests: read replica for reports, separate worker pools, listing syndication to Zillow and Redfin (`routes/propertyListings.js`), analytics (`AnalyticsPanel.jsx`), QuickBooks export, native app with home screen widgets, public API.
+Driven by load and customer requests: read replica for reports, separate worker pools, listing syndication to Zillow and Redfin (`routes/propertyListings.js`), analytics (`AnalyticsPanel.jsx`, repair analytics, daily snapshots), email open tracking, QuickBooks export, native app with home screen widgets, public API.
