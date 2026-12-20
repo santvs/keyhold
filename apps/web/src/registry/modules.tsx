@@ -1,6 +1,7 @@
 // The single registry. Navigation, the More screen and the Add tile sheet are all built from it,
 // so a new section is one entry here (see docs/architecture.md, Frontend architecture).
 import type { Role } from '@keyhold/contracts';
+import { brand } from '@keyhold/brand';
 import { dollars } from '../lib/api';
 import { Ring } from '../dashboard/Ring';
 import type { SectionDef, TileDef, TileData } from './types';
@@ -23,7 +24,7 @@ export const sections: SectionDef[] = [
   { id: 'inspections', label: 'Inspection report', icon: 'clip', group: 'Tools', roles: STAFF, phase: 2, summary: 'Move in, move out and annual inspections' },
   { id: 'campaigns', label: 'Campaigns', icon: 'megaphone', group: 'Growth', roles: STAFF, phase: 4, summary: 'Listings and leads' },
   { id: 'analytics', label: 'Analytics', icon: 'chart', group: 'Growth', roles: STAFF, phase: 4, summary: 'Occupancy, collections and repair trends' },
-  { id: 'plan', label: 'Plan and billing', icon: 'star', group: 'Settings', roles: ['admin', 'manager'], phase: 3, summary: 'Your Keyhold plan and invoices' },
+  { id: 'plan', label: 'Plan and billing', icon: 'star', group: 'Settings', roles: ['admin', 'manager'], phase: 3, summary: `Your ${brand.name} plan and invoices` },
   { id: 'account', label: 'My account', icon: 'user', group: 'Settings', roles: ALL, phase: 3, summary: 'Profile, password and notifications' },
   { id: 'guide', label: 'User guide', icon: 'book', group: 'Settings', roles: ALL, phase: 3, summary: 'How everything works' },
 ];

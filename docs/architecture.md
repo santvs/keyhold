@@ -2,7 +2,7 @@
 
 Dec 19, 2026 · Santosh
 
-Keyhold should start as a **modular monolith in TypeScript**: one API and one worker, split into domain modules with strict boundaries, so any module can become its own service later without a rewrite. It reuses the product thinking and much of the UI from harvinproperties-app, but moves money and multi-tenant data onto PostgreSQL.
+Keyhold should start as a **modular monolith in TypeScript**: one API and one worker, split into domain modules with strict boundaries, so any module can become its own service later without a rewrite. It reuses the product thinking and much of the UI from the legacy app, but moves money and multi-tenant data onto PostgreSQL.
 
 ## Key decisions
 
@@ -35,7 +35,7 @@ The architecture has to let one developer ship a paid product within months, the
 **Constraints**
 
 - One developer today, working part time, so fewer moving parts beats perfect separation
-- Reuse what already works in harvinproperties-app: React, Express, Railway, Tigris storage, the ledger and messaging designs
+- Reuse what already works in the legacy app: React, Express, Railway, Tigris storage, the ledger and messaging designs
 - Low running cost until revenue arrives; no service that bills hundreds a month on day one
 - Rent money must never sit in a Keyhold bank account; a licensed payments provider holds it
 
@@ -106,7 +106,7 @@ Each module owns its own tables and exposes one service interface; other modules
 
 Every paying customer is an **organization**, every row carries its `org_id`, and the database itself refuses to return another organization’s rows.
 
-- **Organization**: a landlord or a management company. Harvin Properties becomes the first one.
+- **Organization**: a landlord or a management company. Evergreen Rentals becomes the first one.
 - **Membership**: links a person to an organization with a role. One person can belong to several organizations, for example an owner whose homes are run by two managers.
 - **Roles**: admin, manager, staff, owner, tenant, vendor.
 - **Scope**: on top of the role, each membership lists what it can see. An owner sees their properties; a tenant sees their lease and unit; a vendor sees work orders assigned to them.
@@ -325,16 +325,16 @@ Every change goes through automated checks and a preview environment before it r
 - GitHub Actions: type check, lint (including the module boundary rule), tests, build
 - Preview environment per pull request; merge to main deploys staging; a tagged release deploys production
 - Database migrations run automatically before the new version starts
-- Feature flags to turn new sections on for Harvin Properties first, then everyone
+- Feature flags to turn new sections on for Evergreen Rentals first, then everyone
 - This replaces today’s step of committing the built `dist/` folder: the platform builds from source
 
-## Migrating from harvinproperties-app
+## Migrating from the legacy app
 
-Keyhold is a new repository, and harvinproperties-app keeps running the public Harvin Properties site; Harvin’s portal data moves into Keyhold as its first customer.
+Keyhold is a new repository, and the legacy app keeps running the existing public website; the pilot customer’s portal data moves into Keyhold as its first customer.
 
 **What carries over**
 
-| From harvinproperties-app | Into Keyhold |
+| From the legacy app | Into Keyhold |
 | --- | --- |
 | Ledger design and its 15 transaction types | Ledger module templates, now double entry |
 | Rent schedule matched by month and year | Rent charges module, same rule |
@@ -345,18 +345,18 @@ Keyhold is a new repository, and harvinproperties-app keeps running the public H
 | Tigris storage and the image proxy | Same bucket, signed links instead of the proxy |
 | Plunk email | Notifications, behind a provider switch |
 
-**What stays behind**: the public website pages, the admin analytics for harvinproperties.com, buyer marketing campaigns.
+**What stays behind**: the public website pages, the admin analytics for the legacy public site, buyer marketing campaigns.
 
 **Steps**
 
 1. Build Keyhold alongside the current app; nothing changes for current users yet
 2. Write a one time import script from the current MongoDB collections into Keyhold’s organization, properties, tenants, leases and ledger, checking that every balance matches
 3. Run the import into staging and compare owner statements side by side for two months of history
-4. Invite Harvin’s owners and tenants to Keyhold, run both for one rent cycle, then switch the portal links on harvinproperties.com to the Keyhold domain
+4. Invite the pilot customer’s owners and tenants to Keyhold, run both for one rent cycle, then switch the portal links on the legacy public site to the Keyhold domain
 5. Turn off the old portal routes
 
 ## Build phases and milestones
 
 ![Keyhold roadmap: 5 phases, 3 checkpoints](images/roadmap.png)
 
-Each phase ends at a checkpoint that must pass before the next starts, so Harvin Properties tests every money flow before anyone else pays for Keyhold.
+Each phase ends at a checkpoint that must pass before the next starts, so Evergreen Rentals tests every money flow before anyone else pays for Keyhold.

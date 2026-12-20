@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { brand } from '@keyhold/brand';
 import { api, ApiFailure, session } from '../lib/api';
 
 // Development sign in (the seeded accounts). Replaced by the auth provider in Phase 3.
 const ACCOUNTS = [
-  { email: 'alex@harvin.test', name: 'Alex Moreno', role: 'manager, Harvin Properties' },
+  { email: 'alex@evergreen.test', name: 'Alex Moreno', role: 'manager, Evergreen Rentals' },
   { email: 'mark@owner.test', name: 'Mark Ellison', role: 'owner' },
   { email: 'priya@tenant.test', name: 'Priya Raman', role: 'tenant' },
   { email: 'lee@lakeview.test', name: 'Lee Park', role: 'manager, Lakeview Holdings' },
@@ -18,12 +19,12 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
       session.set(token);
       onSignedIn();
     } catch (e) {
-      setError(e instanceof ApiFailure ? e.message : 'Could not reach the Keyhold API. Is it running on port 4000?');
+      setError(e instanceof ApiFailure ? e.message : `Could not reach the ${brand.name} API. Is it running on port 4000?`);
     }
   }
   return (
     <div className="signin">
-      <h1 className="serif">Sign in to Keyhold</h1>
+      <h1 className="serif">Sign in to {brand.name}</h1>
       <p style={{ color: 'var(--soft)' }}>Development accounts from the seed data. Choose one to see that person's view.</p>
       {error && <div className="notice" role="alert">{error}</div>}
       <div className="list">

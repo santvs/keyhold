@@ -8,5 +8,5 @@
 - A module only imports another module's `service.ts`. Permission checks live in that module's `policy.ts`.
 - New portal sections and tiles are entries in `apps/web/src/registry/modules.tsx`; navigation, More and Add tile follow automatically.
 - Motion: one staggered entrance per screen, motion that answers actions, nothing under prefers-reduced-motion.
-- Port logic from harvinproperties-app with tests that pin its current behavior first (see the Harvin source column in the plan).
+- Port logic from the legacy app with tests that pin its current behavior first (see the legacy source column in the plan).
 - Done means `pnpm typecheck`, `pnpm test` and `pnpm build` pass and the screen was checked in a browser.

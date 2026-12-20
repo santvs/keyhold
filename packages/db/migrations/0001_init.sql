@@ -32,7 +32,7 @@ CREATE TABLE memberships (
   UNIQUE (org_id, user_id)
 );
 
--- Atomic counters behind display numbers such as PROP-2026-0001 (ported from harvinproperties-app Counter.js).
+-- Atomic counters behind display numbers such as PROP-2026-0001 (ported from the legacy app Counter.js).
 CREATE TABLE id_counters (
   org_id  uuid NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   key     text NOT NULL,
@@ -75,7 +75,7 @@ CREATE TABLE properties (
 );
 CREATE INDEX properties_org_status_idx ON properties (org_id, status);
 
--- Multi owner support (harvinproperties-app PropertyListing.owners[]), with share in basis points.
+-- Multi owner support (the legacy app PropertyListing.owners[]), with share in basis points.
 CREATE TABLE property_owners (
   org_id       uuid NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   property_id  uuid NOT NULL REFERENCES properties(id) ON DELETE CASCADE,
