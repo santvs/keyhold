@@ -1,12 +1,14 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { brand, brandHtml } from '@keyhold/brand';
 
-const PORTAL = 'https://app.example.com';
+// One app: the homepage is index.html at /, sign in and the portal live at /app/.
+const PORTAL = '/app';
 const raw = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 function load() {
-  const dom = new JSDOM(brandHtml(raw, { PORTAL_URL: PORTAL }), {
+  const dom = new JSDOM(brandHtml(raw), {
     runScripts: 'dangerously', pretendToBeVisual: true,
     // jsdom has no matchMedia; report "reduce motion" so the hero numbers render at once.
     beforeParse: (w) => { (w as any).matchMedia = () => ({ matches: true }); },
@@ -14,7 +16,7 @@ function load() {
   return dom.window.document;
 }
 
-describe('public site', () => {
+describe('homepage', () => {
   it('shows the product name from brand.json and leaves no placeholders', () => {
     const doc = load();
     expect(doc.title).toContain(brand.name);
@@ -22,7 +24,7 @@ describe('public site', () => {
     expect(doc.documentElement.outerHTML).not.toMatch(/%[A-Z_]+%/);
   });
 
-  it('Sign in opens the portal', () => {
+  it('Sign in opens sign in at /app/', () => {
     const signIn = [...load().querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Sign in');
     expect(signIn?.getAttribute('href')).toBe(`${PORTAL}/`);
   });

@@ -3,7 +3,6 @@ import { brand } from '@keyhold/brand';
 import { api, ApiFailure, session } from '../lib/api';
 
 // Development sign in (the seeded accounts). Replaced by the auth provider in Phase 1.
-const SITE = (import.meta.env.VITE_SITE_URL ?? 'http://localhost:5175').replace(/\/$/, '');
 const ACCOUNTS = [
   { email: 'alex@evergreen.test', name: 'Alex Moreno', role: 'manager, Evergreen Rentals' },
   { email: 'mark@owner.test', name: 'Mark Ellison', role: 'owner' },
@@ -37,7 +36,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
           </button>
         ))}
       </div>
-      <p style={{ marginTop: 20 }}><a href={`${SITE}/`}>Back to the site</a></p>
+      <p style={{ marginTop: 20 }}><a href="/">Back to the site</a></p>
     </div>
   );
 }

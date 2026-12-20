@@ -119,11 +119,11 @@ describe('sections and More', () => {
   });
 });
 
-describe('arriving from the public site', () => {
-  it('links back to the site from sign in', async () => {
+describe('arriving from the homepage', () => {
+  it('links back to the homepage from sign in', async () => {
     render(<App />);
     const back = await screen.findByRole('link', { name: /back to the site/i });
-    expect(back).toHaveAttribute('href', 'http://localhost:5175/');
+    expect(back).toHaveAttribute('href', '/');
   });
 
   it('explains the chosen plan when someone clicks Start free', async () => {

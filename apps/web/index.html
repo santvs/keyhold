@@ -1,16 +1,344 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="%BRAND_THEME%" />
-    <title>%BRAND_NAME%</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%BRAND_NAME% home page</title>
+<meta name="claude:search" content="Marketing home page for a rental management subscription app. Explains the value for owners, property managers and tenants, shows the app's tile dashboard on a phone, lists features and AI help, and offers three a free plan, landlord plans, a manager plan with a price calculator, and a free trial sign up. Navy and brass, serif headlines, like a SaaS landing page with pricing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* %BRAND_NAME%: navy and brass, quiet surfaces, serif for headlines and figures */
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#0D1220);--paper:light-dark(#FFFFFF,#161E33);--ink:light-dark(#141B2D,#E9ECF3);--soft:light-dark(#5B6478,#9AA3B8);--line:light-dark(#E2E5EC,#253049);--navy:light-dark(#1A2540,#1E2A47);--brass:light-dark(#8C6A36,#D4B47C);--sage:light-dark(#5E7F6C,#9CC0AA);--slate:light-dark(#5F6E8F,#A9B6D4);--ox:light-dark(#9A3A31,#E59084)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.015em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:8px}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;background:var(--navy);color:#fff;text-decoration:none}
+.btn.light{background:#fff;color:#1A2540}
+.btn.line{background:transparent;border:1px solid var(--line);color:var(--ink)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2{font-size:clamp(32px,4.4vw,46px);line-height:1.05;margin:0 0 14px}
+.lede{color:var(--soft);font-size:18px;max-width:58ch;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid transparent}
+.nav .w{display:flex;align-items:center;gap:22px;min-height:68px}
+.brand{display:flex;align-items:center;gap:9px;font-size:24px;text-decoration:none}
+.nav .links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15.5px}
+.nav .links a{text-decoration:none;color:var(--soft)}
+.nav .links a:hover{color:var(--ink)}
+.nav .sign{font-weight:600;font-size:15.5px;text-decoration:none}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:820px){.nav .links,.nav .sign{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav"><div class="w">
+  <a class="brand serif" href="#top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg>%BRAND_NAME%</a>
+  <nav class="links" aria-label="Page"><a href="#who">Who it's for</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <a class="sign" href="/app/">Sign in</a>
+  <a class="btn" data-start="Solo" href="/app/?start=Solo">Start free</a>
+</div></header>
+
+<style>
+.hero{padding:44px 0 64px}
+.hero .w{display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.hero .w{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.hero{padding:72px 0 88px}}
+.hero h1{font-size:clamp(44px,6.6vw,76px);line-height:1.02;margin:0 0 20px}
+.hero .lede{font-size:19px;margin-bottom:28px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero .fine{margin-top:16px;font-size:14.5px;color:var(--soft)}
+.stage{position:relative;display:grid;place-items:center;padding:20px 0}
+.stage::before{content:"";position:absolute;inset:8% 4% 4% 10%;border-radius:40px;background:var(--navy);opacity:.07}
+.phone{position:relative;width:min(330px,100%);aspect-ratio:330/612;border-radius:46px;background:var(--bg);box-shadow:0 0 0 10px #141B2D,0 40px 80px -30px #1a254080;overflow:hidden;padding:46px 14px 14px}
+.phone .hd{padding:0 4px 12px}
+.phone .hd small{color:var(--soft);font-size:12px;display:block}
+.phone .hd b{font-size:24px;line-height:1.1}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pt{border-radius:16px;padding:11px;min-height:98px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper);border:1px solid var(--line);font-size:12px}
+.pt .l{display:flex;gap:5px;align-items:center;font-weight:600;color:var(--soft)}
+.pt .l svg{width:13px;height:13px}
+.pt .v{font-size:26px;line-height:1}
+.pt.w2{grid-column:span 2}
+.pt.nv{background:var(--navy);color:#fff;border-color:transparent}.pt.nv .l,.pt.nv .s{color:#ffffffad}
+.pt.ox{background:color-mix(in srgb,var(--ox) 5%,var(--paper));border-color:color-mix(in srgb,var(--ox) 22%,var(--line))}.pt.ox .l,.pt.ox .v{color:var(--ox)}
+.pt.sg .l{color:var(--sage)}.pt.br .l{color:var(--brass)}
+.pt.ai{border-color:color-mix(in srgb,var(--brass) 40%,var(--line))}.pt.ai .l{color:var(--brass)}
+.pt .s{color:var(--soft)}
+.ring{width:58px;height:58px}
+.hero .pt{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--i)*80ms)}
+.hero .ring circle+circle{animation:draw 1.2s .7s cubic-bezier(.3,.7,.2,1) both}
+.hero h1,.hero .lede,.hero .ctas{animation:fade .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .lede{animation-delay:.08s}.hero .ctas{animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dasharray:0 94.2}}
+.float{position:absolute;right:-6px;bottom:16%;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13.5px;box-shadow:0 18px 40px -20px #1a254066;display:flex;gap:10px;align-items:center;animation:rise .6s 1.4s cubic-bezier(.2,.8,.2,1) both}
+.float .d{width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--sage) 16%,var(--paper));color:var(--sage);display:grid;place-items:center}
+@media(max-width:480px){.float{right:0}}
+</style>
+<section class="hero" id="top"><div class="w">
+  <div>
+    <h1 class="serif">Rentals, run beautifully.</h1>
+    <p class="lede">Collect rent, handle repairs, sign leases and pay owners from one calm app. Tenants and owners each get their own view, so nobody has to call you to ask.</p>
+    <div class="ctas"><a class="btn" data-start="Landlord" href="/app/?start=Landlord">Start free</a><a class="btn line" href="#pricing">See pricing</a></div>
+    <p class="fine">Your first home is free forever. No card needed.</p>
+  </div>
+  <div class="stage" aria-label="The %BRAND_NAME% dashboard on a phone">
+    <div class="phone">
+      <div class="hd"><small>4 homes · Greater Seattle</small><b class="serif">Hi Mark</b></div>
+      <div class="pg">
+        <div class="pt nv w2" style="--i:0"><div class="l"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Collected this month</div><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="v serif" style="font-size:34px" data-count="10315" data-pre="$">$10,315</div><div class="s">of $14,915</div></div><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#ffffff30" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="65 94.2" transform="rotate(-90 18 18)"/></svg></div></div>
+        <div class="pt ox" style="--i:1"><div class="l"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg>Needs you</div><b>Approve water heater</b><span class="s">$1,840 quote</span></div>
+        <div class="pt br" style="--i:2"><div class="l"><svg class="i" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M19 10v8M3 20h18"/></svg>Net to you</div><div class="v serif" data-count="8932" data-pre="$">$8,932</div></div>
+        <div class="pt ai w2" style="--i:3"><div class="l"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.4 6 6.5 6.5-4.1.6-5.9 2.4-6.5 6.5-.6-4.1-2.4-5.9-6.5-6.5C9.6 9 11.4 7.2 12 3z"/></svg>Why net changed</div><span>One home hasn't paid yet and a porch light repair added $142. Otherwise you'd be up 3%.</span></div>
+        <div class="pt sg" style="--i:4"><div class="l"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.4-.4-2.3z"/></svg>Repairs</div><div class="v serif">2</div><span class="s">open</span></div>
+        <div class="pt" style="--i:5"><div class="l" style="color:var(--slate)"><svg class="i" viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg>Leases</div><div class="v serif">Feb 28</div><span class="s">next renewal</span></div>
+      </div>
+    </div>
+    <div class="float"><span class="d"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Rent received</b><br><span style="color:var(--soft)">Priya · $3,450</span></span></div>
+  </div>
+</div></section>
+
+<style>
+.who{background:var(--navy);color:#fff;padding:72px 0}
+.who .lede{color:#ffffffb3}
+.cols{display:grid;gap:14px;margin-top:34px}
+@media(min-width:860px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.col{border:1px solid #ffffff24;border-radius:20px;padding:24px}
+.col h3{font-size:26px;line-height:1.15;margin:12px 0 8px}
+.col p{margin:0 0 14px;color:#ffffffb3}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.col li{display:flex;gap:10px}
+.col li svg{width:18px;height:18px;color:#D4B47C;margin-top:3px}
+.col .ic{width:44px;height:44px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;color:#D4B47C}
+</style>
+<section class="who" id="who"><div class="w">
+  <h2 class="serif">One app, three views</h2>
+  <p class="lede">Everyone sees exactly what they need and nothing they don't.</p>
+  <div class="cols" id="whoCols"></div>
+</div></section>
+
+<style>
+.feat{padding:80px 0}
+.frow{display:grid;gap:28px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
+.frow:first-of-type{border-top:0}
+@media(min-width:860px){.frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.frow.flip .fv{order:-1}}
+.frow h3{font-size:32px;line-height:1.1;margin:0 0 10px}
+.frow p{color:var(--soft);margin:0 0 14px;max-width:52ch}
+.frow .pts{display:flex;gap:8px;flex-wrap:wrap}
+.frow .pts span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.fv{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px}
+.fv .row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
+.fv .row:first-child{border-top:0}
+.fv .row .g{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.fv .row .tx{flex:1}.fv .row .s{font-size:13.5px;color:var(--soft)}
+.tag{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--m) 12%,var(--paper));color:var(--m)}
+.aiq{border:1px solid color-mix(in srgb,var(--brass) 40%,var(--line));border-radius:16px;padding:14px 16px;margin-top:6px}
+.aiq b{color:var(--brass);font-size:14px;display:flex;gap:6px;align-items:center}
+.bubble{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:88%;font-size:15px}
+.bubble.me{background:var(--navy);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bubble.bot{background:var(--bg);border-bottom-left-radius:4px}
+</style>
+<section class="feat w" id="features">
+  <h2 class="serif">Everything a rental needs</h2>
+  <p class="lede">Built for people who would rather not spend their evenings on spreadsheets and phone calls.</p>
+  <div id="featRows"></div>
+</section>
+
+<style>
+.how{padding:72px 0;border-top:1px solid var(--line)}
+.steps{display:grid;gap:14px;margin-top:30px;counter-reset:s}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step .n{font-size:40px;line-height:1;color:var(--brass)}
+.step h3{font-size:20px;margin:12px 0 6px}
+.step p{margin:0;color:var(--soft);font-size:15.5px}
+</style>
+<section class="how"><div class="w">
+  <h2 class="serif">Up and running tonight</h2>
+  <p class="lede">Most people finish setup in under 20 minutes, on their own.</p>
+  <div class="steps">
+    <div class="step"><div class="n serif">1</div><h3>Add your homes</h3><p>Type an address and we fill in the details from public records, or import a spreadsheet.</p></div>
+    <div class="step"><div class="n serif">2</div><h3>Invite tenants and owners</h3><p>Each person gets a link and sets their own password. No app store hunt required.</p></div>
+    <div class="step"><div class="n serif">3</div><h3>Turn on online rent</h3><p>Connect a bank once. Rent arrives on its own and reminders go out for you.</p></div>
+  </div>
+</div></section>
+
+<style>
+.pricing{padding:80px 0;background:color-mix(in srgb,var(--navy) 4%,var(--bg))}
+.ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.bill{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px}
+.bill button{min-height:42px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;color:var(--soft)}
+.bill button[aria-pressed=true]{background:var(--navy);color:#fff}
+.bill small{color:var(--brass);font-weight:700;margin-left:4px}
+.bill button[aria-pressed=true] small{color:#D4B47C}
+.plans{display:grid;gap:14px}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:6px;position:relative}
+.plan.pop{background:var(--navy);color:#fff;border-color:transparent;box-shadow:0 30px 60px -30px #1a254099}
+.plan .badge{position:absolute;top:22px;right:22px;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:#D4B47C;color:#2A2208}
+.plan h3{font-size:22px;margin:0}
+.plan .for{color:var(--soft);font-size:15px}
+.plan.pop .for,.plan.pop .per,.plan.pop li{color:#ffffffc0}
+.plan .price{display:flex;align-items:baseline;gap:6px;margin:14px 0 2px}
+.plan .amt{font-size:56px;line-height:1}
+.plan .per{color:var(--soft);font-size:15px}
+.plan .yr{font-size:14px;color:var(--brass);min-height:22px;font-weight:600}
+.plan.pop .yr{color:#D4B47C}
+.plan ul{list-style:none;padding:0;margin:14px 0 22px;display:grid;gap:9px;font-size:15.5px;color:var(--soft)}
+.plan li{display:flex;gap:10px}
+.plan li svg{width:18px;height:18px;color:var(--sage);margin-top:3px}
+.plan.pop li svg{color:#D4B47C}
+.plan .btn{margin-top:auto;width:100%}
+.more{margin-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 22px;font-size:15.5px}
+.more p{margin:0;color:var(--soft)}
+.free{margin-top:14px;text-align:center;font-size:14.5px;color:var(--soft)}
+.plans.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.plans.mgr{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.plans.mgr{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.calc label{font-weight:600}
+.calc input[type=range]{width:100%;accent-color:var(--navy);height:32px}
+.calc .homes{font-size:44px;line-height:1}
+.calc .lines{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;font-size:15.5px}
+.calc .lines div{display:flex;justify-content:space-between;gap:10px;color:var(--soft)}
+.calc .lines .tot{color:var(--ink);font-weight:700;font-size:17px;border-top:1px solid var(--line);padding-top:10px}
+.calc .per{font-size:14px;color:var(--brass);font-weight:600}
+.fees{margin-top:18px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.fees div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--soft)}
+.fees b{display:block;color:var(--ink);font-size:15.5px}
+.plan .amt.free{font-size:56px}
+</style>
+<section class="pricing" id="pricing"><div class="w">
+  <div class="ptop"><div><h2 class="serif">Start free. Pay as you grow.</h2><p class="lede" id="plede"></p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="bill" role="group" aria-label="Who is this for"><button data-aud="land" aria-pressed="true">I own my rentals</button><button data-aud="mgr" aria-pressed="false">I manage for owners</button></div>
+    <div class="bill" role="group" aria-label="Billing period"><button data-bill="m" aria-pressed="false">Monthly</button><button data-bill="y" aria-pressed="true">Yearly <small>2 months free</small></button></div></div></div>
+  <div class="plans" id="plans"></div>
+  <div id="calc"></div>
+  <div class="fees" id="fees"></div>
+  <p class="free" id="pfree"></p>
+</div></section>
+
+<style>
+.faq{padding:80px 0}
+.faq .w{display:grid;gap:30px}
+@media(min-width:900px){.faq .w{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;font-weight:300;color:var(--soft);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--soft);max-width:62ch}
+</style>
+<section class="faq" id="faq"><div class="w">
+  <div><h2 class="serif">Questions</h2><p class="lede">Can't find the answer? The assistant inside the app can help, or write to us any time.</p></div>
+  <div id="faqList"></div>
+</div></section>
+
+<style>
+.cta{background:var(--navy);color:#fff;padding:80px 0;text-align:center}
+.cta h2{max-width:16ch;margin:0 auto 14px}
+.cta p{color:#ffffffb3;margin:0 auto 26px;max-width:48ch}
+footer{padding:34px 0 46px;font-size:14px;color:var(--soft)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}
+</style>
+<section class="cta"><div class="w">
+  <h2 class="serif">Spend less time chasing rent</h2>
+  <p>Your first home is free forever. Add it in a few minutes and invite your tenants tonight.</p>
+  <a class="btn light" data-start="Solo" href="/app/?start=Solo">Start free</a>
+</div></section>
+<footer><div class="w"><span>© 2026 %BRAND_NAME%</span><nav aria-label="Footer"><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#top">Privacy</a><a href="#top">Terms</a></nav></div></footer>
+
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const PORTAL='/app';
+const ck='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const I={people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/>',wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.4-.4-2.3z"/>',pen:'<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>',spark:'<path d="M12 3c.6 4.2 2.4 6 6.5 6.5-4.1.6-5.9 2.4-6.5 6.5-.6-4.1-2.4-5.9-6.5-6.5C9.6 9 11.4 7.2 12 3z"/>',bank:'<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:''} aria-hidden="true">${I[n]}</svg>`;
+
+$('whoCols').innerHTML=[
+ ['home','Owners','See every home at a glance and approve repairs from your phone.',['Rent and net income each month','Approve or question repair quotes','Statements and tax forms in one place']],
+ ['people','Property managers','A dashboard you arrange yourself, with every tool one tap away.',['Late rent, work orders and leases on one screen','Lease builder, contracts and inspections','Owner payouts and statements']],
+ ['key','Tenants','Pay rent, ask for repairs and sign leases without a single phone call.',['Pay by bank for free, or by card','Report a repair with photos','Read the lease in plain words']]
+].map(([g,t,p,l])=>`<div class="col"><div class="ic">${ic(g)}</div><h3 class="serif">${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${ck}${x}</li>`).join('')}</ul></div>`).join('');
+
+const row=(g,c,t,s,tag,tc)=>`<div class="row"><span class="g" style="background:color-mix(in srgb,${c} 12%,var(--paper));color:${c}">${ic(g,19)}</span><span class="tx"><b>${t}</b><div class="s">${s}</div></span>${tag?`<span class="tag" style="--m:${tc||c}">${tag}</span>`:''}</div>`;
+$('featRows').innerHTML=[
+ ['Rent that collects itself','Tenants pay by bank or card. Reminders go out before and after the due date, late fees apply on their own, and money lands in your account.',['Autopay','Reminders','Late fees','Receipts'],
+  row('wallet','var(--brass)','December rent · Priya','Paid Dec 1 by bank','Paid')+row('wallet','var(--ox)','December rent · Jordan','5 days late · reminder sent today','Late')+row('bank','var(--brass)','Payout to Mark Ellison','$8,104 on Jan 3','Scheduled','var(--slate)')],
+ ['Repairs without the runaround','Tenants report problems with photos. You assign a trusted vendor, owners approve the quote, and everyone sees progress as it happens.',['Photos','Vendor assignment','Owner approval'],
+  row('wrench','var(--ox)','Water heater failing','Owner approval needed · $1,840','Approve')+row('wrench','var(--sage)','Kitchen sink drips','Plumber Tue, Dec 23 at 10','Scheduled')+row('wrench','var(--sage)','Porch light out','Fixed Dec 9','Done')],
+ ['Leases signed in minutes','Build a lease from a Washington template or last year\u2019s lease, send it, and collect signatures from owners and tenants on their phones.',['Templates','E signatures','Renewals'],
+  row('pen','var(--slate)','Renewal · 2214 Cedar Hollow Ln','Owner signed · waiting on tenant','Sent')+row('pen','var(--slate)','New lease · 902 Pine Crest Dr','Draft from template','Draft')],
+ ['An assistant that knows your rentals','Ask questions in plain words and get answers from your own leases, ledger and requests. It drafts reminders and summaries; you decide what gets sent.',['Plain answers','Drafted messages','Morning brief'],
+  `<div class="bubble me">Can my tenant have a second cat?</div><div class="bubble bot">The lease allows two pets with written approval and a $300 deposit each. Want me to draft the approval?</div><div class="aiq"><b>${ic('spark',16)}Morning brief</b><span style="font-size:15px">Two rents are late and one repair is waiting on an owner. Everything else is on track.</span></div>`]
+].map(([t,p,pts,v],i)=>`<div class="frow ${i%2?'flip':''}"><div><h3 class="serif">${t}</h3><p>${p}</p><div class="pts">${pts.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="fv">${v}</div></div>`).join('');
+
+/* Landlord track: Solo free, Landlord, Portfolio. Manager track: base up to 50 homes, then per home. Yearly = 10 months. */
+const LAND=[['Solo','For one rental home',0,['1 home','Online rent and reminders','Repairs, leases and documents','5 assistant questions a month']],
+ ['Landlord','For a small portfolio',29.99,['2 to 9 homes','Everything in Solo','Free bank payments for tenants','Unlimited assistant and morning brief','E signatures and reports'],1],
+ ['Portfolio','For larger owners',59.99,['10 to 25 homes','Everything in Landlord','Several bank accounts','Priority support']]];
+const MGR={base:129,incl:50,per:1.5};
+let BILL='y',AUD='land',HOMES=120;
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mo=p=>BILL=='y'?p*10/12:p;
+function plans(){
+ const P=$('plans');
+ document.querySelectorAll('[data-aud]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.aud==AUD));
+ document.querySelectorAll('[data-bill]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bill==BILL));
+ if(AUD=='land'){
+  $('plede').textContent='Your first home is free forever. Tenants never pay to use %BRAND_NAME%.';
+  P.className='plans three';
+  P.innerHTML=LAND.map(([n,f,p,l,pop])=>`<div class="plan ${pop?'pop':''}">${pop?'<span class="badge">Most popular</span>':''}<h3>${n}</h3><div class="for">${f}</div><div class="price">${p?`<span class="amt serif">${money(mo(p))}</span><span class="per">a month</span>`:'<span class="amt serif">Free</span><span class="per">forever</span>'}</div><div class="yr">${p&&BILL=='y'?`${money(p*10)} billed yearly`:p?'':'No card needed'}</div><ul>${l.map(x=>`<li>${ck}${x}</li>`).join('')}</ul><a class="btn ${pop?'light':''}" data-start="${n}" href="${PORTAL}/?start=${n}">${p?`Try ${n} free for 30 days`:'Start free'}</a></div>`).join('');
+  $('calc').innerHTML='';
+  $('fees').innerHTML=[['Bank payments','Free on paid plans. $2 per payment on Solo.'],['Card payments','Tenants who choose card pay the card fee.'],['Tenant screening','Paid by the applicant, not you.']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+  $('pfree').textContent='Paid plans start with 30 days free. No card needed until your trial ends.';
+ }else{
+  $('plede').textContent='For managers who run homes for other owners. Owners and tenants you invite never pay.';
+  P.className='plans mgr';
+  P.innerHTML=`<div class="plan pop"><span class="badge">For managers</span><h3>Manager</h3><div class="for">Everything %BRAND_NAME% does, for every owner you work with</div><div class="price"><span class="amt serif">${money(mo(MGR.base))}</span><span class="per">a month</span></div><div class="yr">${BILL=='y'?`${money(MGR.base*10)} billed yearly · `:''}includes ${MGR.incl} homes, then ${money(mo(MGR.per))} per home</div><ul>${['Owner portals with statements and payouts','Lease builder, contracts and inspections','Work orders and vendor management','Team members with their own logins','Free bank payments for every tenant','Unlimited assistant and morning brief'].map(x=>`<li>${ck}${x}</li>`).join('')}</ul><a class="btn light" data-start="Manager" href="/app/?start=Manager">Try Manager free for 30 days</a></div>
+  <div class="calc"><label for="homes">How many homes do you manage?</label><div class="homes serif" id="hcount"></div><input type="range" id="homes" min="10" max="500" step="5" value="${HOMES}" aria-describedby="hcount"><div class="lines" id="hlines"></div><p style="margin:auto 0 0;padding-top:16px;color:var(--soft);font-size:14.5px">Your price follows your home count each month, up or down. No contracts and no setup fees.</p></div>`;
+  calc();
+  $('fees').innerHTML=[['Moving from another app?','We import your owners, tenants and balances for you on yearly plans.'],['Card payments','Tenants who choose card pay the card fee.'],['Tenant screening','Paid by the applicant, not you or the owner.']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+  $('pfree').textContent='30 days free with all features. No card needed until your trial ends.';
+ }
+}
+function calc(){const n=HOMES,extra=Math.max(0,n-MGR.incl),base=mo(MGR.base),add=extra*mo(MGR.per),tot=base+add;
+ $('hcount').textContent=n+' homes';
+ $('hlines').innerHTML=`<div><span>Manager plan, first ${MGR.incl} homes</span><span>${money(base)}</span></div><div><span>${extra} more homes at ${money(mo(MGR.per))}</span><span>${money(add)}</span></div><div class="tot"><span>Your price a month</span><span>${money(tot)}</span></div><div class="per">That's ${money(tot/n)} per home${BILL=='y'?', billed yearly':''}</div>`}
+plans();
+document.addEventListener('input',e=>{if(e.target.id=='homes'){HOMES=+e.target.value;calc()}});
+
+$('faqList').innerHTML=[
+ ['Is the free plan really free?','Yes, for one home, forever. The only cost is $2 per bank payment, which disappears on any paid plan.'],
+ ['Do my tenants or owners pay anything?','No. Anyone you invite uses %BRAND_NAME% free. Tenants only pay a card fee if they choose card over bank, and applicants pay for their own screening.'],
+ ['I manage homes for other owners. Which plan?','Manager. It includes owner portals, statements and payouts, and covers your first 50 homes, then each extra home is a small monthly add on.'],
+ ['What happens when my free trial ends?','You choose a plan and add a card. If you do nothing, your account pauses and your data stays safe for 90 days.'],
+ ['Can I change plans later?','Yes, any time. Moving up takes effect right away; moving down starts at your next billing date.'],
+ ['Can I bring my data from another app?','Yes. Import homes, tenants and balances from a spreadsheet, or follow the short guide for the most common apps.'],
+ ['Is the assistant reading my data safely?','It only sees what your account can see, and it never sends messages or moves money on its own. You approve every action.']
+].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* count up hero figures once */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,pre=el.dataset.pre||'',t0=performance.now()+500;const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1100)),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(end*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.bill){BILL=b.dataset.bill;plans()}
+ if(b.dataset.aud){AUD=b.dataset.aud;plans()}});
+}
+</script>
+</body>
 </html>
