@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm';
 import type { Tx } from './client.js';
 
-export type DisplayPrefix = 'OWN' | 'PROP' | 'TEN';
+export type DisplayPrefix = 'OWN' | 'PROP' | 'TEN' | 'TXN';
 
 /**
  * Next human readable number for an organization, such as PROP-2026-0001.

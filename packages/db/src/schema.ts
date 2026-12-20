@@ -1,6 +1,6 @@
 // Typed table definitions for Drizzle queries. The SQL in ../migrations is the source of truth
 // for the database; keep these in step with it (test/schema.test.ts checks the columns match).
-import { pgTable, pgEnum, uuid, text, integer, numeric, jsonb, timestamp, primaryKey } from 'drizzle-orm/pg-core';
+import { pgTable, pgEnum, uuid, text, integer, numeric, jsonb, timestamp, primaryKey, date } from 'drizzle-orm/pg-core';
 
 export const memberRole = pgEnum('member_role', ['admin', 'manager', 'staff', 'owner', 'tenant', 'vendor']);
 export const propertyType = pgEnum('property_type', ['house', 'apartment', 'condo', 'townhouse', 'other']);
@@ -101,3 +101,43 @@ export const dashboardLayouts = pgTable('dashboard_layouts', {
 }, (t) => [primaryKey({ columns: [t.orgId, t.userId, t.role] })]);
 
 export type MemberRole = (typeof memberRole.enumValues)[number];
+
+export const ledgerKind = pgEnum('ledger_kind', [
+  'rent_collected', 'late_fee', 'pet_fee', 'security_deposit', 'other_income', 'fee_payment_received',
+  'management_fee', 'leasing_fee', 'maintenance_bill', 'repair_cost', 'insurance', 'utilities', 'other_expense',
+  'owner_draw', 'owner_disbursement', 'owner_refund',
+]);
+export const entryStatus = pgEnum('entry_status', ['posted', 'void']);
+
+export const journalEntries = pgTable('journal_entries', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  orgId: uuid('org_id').notNull(),
+  displayId: text('display_id').notNull(),
+  kind: ledgerKind('kind').notNull(),
+  entryDate: date('entry_date').notNull(),
+  periodYear: integer('period_year').notNull(),
+  periodMonth: integer('period_month').notNull(),
+  propertyId: uuid('property_id').notNull(),
+  tenantId: uuid('tenant_id'),
+  memo: text('memo'),
+  referenceNo: text('reference_no'),
+  status: entryStatus('status').notNull().default('posted'),
+  reversesEntryId: uuid('reverses_entry_id'),
+  voidReason: text('void_reason'),
+  voidedBy: uuid('voided_by'),
+  voidedAt: timestamp('voided_at', { withTimezone: true }),
+  idempotencyKey: text('idempotency_key'),
+  createdBy: uuid('created_by').notNull(),
+  createdAt: createdAt(),
+});
+
+export const journalLines = pgTable('journal_lines', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  orgId: uuid('org_id').notNull(),
+  entryId: uuid('entry_id').notNull(),
+  account: text('account').notNull(),
+  debitCents: integer('debit_cents').notNull().default(0),
+  creditCents: integer('credit_cents').notNull().default(0),
+});
+
+export type LedgerKind = (typeof ledgerKind.enumValues)[number];
