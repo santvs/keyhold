@@ -25,7 +25,7 @@ describe('names', () => {
   });
 
   it('never hard codes the product name in app code (it comes from brand.json)', () => {
-    const code = tracked.filter((f) => /^apps\/[^/]+\/(src\/.*\.(tsx?|css)|index\.html)$/.test(f));
+    const code = tracked.filter((f) => /^apps\/[^/]+\/(src\/.*\.(tsx?|css)|(.+\/)?index\.html)$/.test(f));
     const offenders = code.filter((f) => read(f).includes('Keyhold'));
     expect(offenders).toEqual([]);
   });

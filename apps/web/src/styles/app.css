@@ -2,20 +2,36 @@
    Brand = navy + brass accent. Tile tones carry meaning: money (brass), repairs (sage),
    leases and documents (slate), needs you now (oxblood). */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#F4F4F2, #0D1220);
-  --paper: light-dark(#FFFFFF, #161E33);
-  --ink: light-dark(#141B2D, #E9ECF3);
-  --soft: light-dark(#5B6478, #9AA3B8);
-  --line: light-dark(#E2E5EC, #253049);
-  --navy: light-dark(#1A2540, #1E2A47);
-  --acc: light-dark(#8C6A36, #D4B47C);
-  --money: light-dark(#9A7B3F, #D4B47C);
-  --repairs: light-dark(#5E7F6C, #9CC0AA);
-  --leases: light-dark(#5F6E8F, #A9B6D4);
-  --urgent: light-dark(#9A3A31, #E59084);
+  color-scheme: light;
+  --bg:#F4F4F2;
+  --paper:#FFFFFF;
+  --ink:#141B2D;
+  --soft:#5B6478;
+  --line:#E2E5EC;
+  --navy:#1A2540;
+  --acc:#8C6A36;
+  --money:#9A7B3F;
+  --repairs:#5E7F6C;
+  --leases:#5F6E8F;
+  --urgent:#9A3A31;
   --radius: 18px;
   --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg:#0D1220;
+    --paper:#161E33;
+    --ink:#E9ECF3;
+    --soft:#9AA3B8;
+    --line:#253049;
+    --navy:#1E2A47;
+    --acc:#D4B47C;
+    --money:#D4B47C;
+    --repairs:#9CC0AA;
+    --leases:#A9B6D4;
+    --urgent:#E59084;
+  }
 }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }

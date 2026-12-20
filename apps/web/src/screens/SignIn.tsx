@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { brand } from '@keyhold/brand';
 import { api, ApiFailure, session } from '../lib/api';
 
-// Development sign in (the seeded accounts). Replaced by the auth provider in Phase 3.
+// Development sign in (the seeded accounts). Replaced by the auth provider in Phase 1.
 const ACCOUNTS = [
   { email: 'alex@evergreen.test', name: 'Alex Moreno', role: 'manager, Evergreen Rentals' },
   { email: 'mark@owner.test', name: 'Mark Ellison', role: 'owner' },
@@ -12,6 +12,7 @@ const ACCOUNTS = [
 
 export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
   const [error, setError] = useState<string | null>(null);
+  const plan = new URLSearchParams(window.location.search).get('start');
   async function signIn(email: string) {
     setError(null);
     try {
@@ -26,6 +27,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
     <div className="signin">
       <h1 className="serif">Sign in to {brand.name}</h1>
       <p style={{ color: 'var(--soft)' }}>Development accounts from the seed data. Choose one to see that person's view.</p>
+      {plan && <div className="notice" role="status">You chose the {plan} plan. Creating your own account arrives with real sign in; until then, explore with a sample account below.</div>}
       {error && <div className="notice" role="alert">{error}</div>}
       <div className="list">
         {ACCOUNTS.map((a) => (
@@ -34,6 +36,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
           </button>
         ))}
       </div>
+      <p style={{ marginTop: 20 }}><a href="/">Back to the site</a></p>
     </div>
   );
 }
