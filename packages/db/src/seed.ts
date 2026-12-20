@@ -1,3 +1,5 @@
+import { loadRootEnv } from './env.js';
+loadRootEnv();
 // Sample data for local development: Evergreen Rentals plus a second organization,
 // so the data walls are visible while you work.
 import { createDatabase } from './client.js';

@@ -1,3 +1,5 @@
+import { loadRootEnv } from './env.js';
+loadRootEnv();
 import { createDatabase } from './client.js';
 import { migrate } from './migrate.js';
 

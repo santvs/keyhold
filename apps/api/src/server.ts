@@ -1,7 +1,8 @@
-import { createDatabase } from '@keyhold/db';
+import { createDatabase, loadRootEnv } from '@keyhold/db';
 import { brand } from '@keyhold/brand';
 import { createApp } from './app.js';
 
+loadRootEnv();
 const url = process.env.DATABASE_URL;
 const secret = process.env.JWT_SECRET;
 if (!url || !secret) throw new Error('Set DATABASE_URL and JWT_SECRET (see .env.example)');
