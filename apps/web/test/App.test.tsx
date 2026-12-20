@@ -118,3 +118,18 @@ describe('sections and More', () => {
     expect(within(results).queryByText('Owners')).not.toBeInTheDocument();
   });
 });
+
+describe('arriving from the public site', () => {
+  it('links back to the site from sign in', async () => {
+    render(<App />);
+    const back = await screen.findByRole('link', { name: /back to the site/i });
+    expect(back).toHaveAttribute('href', 'http://localhost:5175/');
+  });
+
+  it('explains the chosen plan when someone clicks Start free', async () => {
+    window.history.replaceState(null, '', '/?start=Landlord');
+    render(<App />);
+    expect(await screen.findByRole('status')).toHaveTextContent(/Landlord/);
+    window.history.replaceState(null, '', '/');
+  });
+});
