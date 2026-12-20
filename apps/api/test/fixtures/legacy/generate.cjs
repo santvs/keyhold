@@ -1,7 +1,7 @@
-// Runs Harvin's real rent schedule at fixed moments and writes its output as golden fixtures.
-// Run with TZ=America/Los_Angeles node generate.cjs  (Harvin's server runs in Pacific time).
+// Runs the legacy app's real rent schedule at fixed moments and writes its output as golden fixtures.
+// Run with TZ=America/Los_Angeles node generate.cjs  (the legacy server runs in Pacific time).
 const fs = require('fs');
-const { buildRentSchedule } = require('./rentSchedule.harvin.cjs');
+const { buildRentSchedule } = require('./rentSchedule.legacy.cjs');
 const RealDate = Date;
 
 function at(nowIso, fn) {
@@ -19,6 +19,6 @@ const cases = [
   { name: 'lease not started yet', now: '2026-12-19T10:00:00', tenant: { leaseStart: '2027-02-01T12:00:00', leaseEnd: '2028-01-31T12:00:00', rentAmount: 3550, rentDueDay: 1, gracePeriodDays: 5 } },
 ];
 
-const out = cases.map((c) => ({ ...c, harvin: at(c.now, () => buildRentSchedule(c.tenant)) }));
+const out = cases.map((c) => ({ ...c, legacy: at(c.now, () => buildRentSchedule(c.tenant)) }));
 fs.writeFileSync(__dirname + '/rentSchedule.golden.json', JSON.stringify(out, null, 2) + '\n');
 console.log(`Wrote ${out.length} cases`);

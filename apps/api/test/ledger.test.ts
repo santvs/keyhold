@@ -14,21 +14,21 @@ const period = { year: 2026, month: 12 };
 beforeAll(async () => {
   db = await freshDatabase();
   svc = ledgerService(db);
-  const harvin = await createOrganization(db, 'Harvin Properties');
+  const evergreen = await createOrganization(db, 'Evergreen Rentals');
   const lakeview = await createOrganization(db, 'Lakeview Holdings');
   const [alex, mark, lee] = await Promise.all([
-    createUser(db, { email: 'alex@harvin.test', firstName: 'Alex', lastName: 'M' }),
+    createUser(db, { email: 'alex@evergreen.test', firstName: 'Alex', lastName: 'M' }),
     createUser(db, { email: 'mark@owner.test', firstName: 'Mark', lastName: 'E' }),
     createUser(db, { email: 'lee@lakeview.test', firstName: 'Lee', lastName: 'P' }),
   ]);
-  await addMember(db, harvin, alex, 'manager');
-  await addMember(db, harvin, mark, 'owner');
+  await addMember(db, evergreen, alex, 'manager');
+  await addMember(db, evergreen, mark, 'owner');
   await addMember(db, lakeview, lee, 'manager');
-  manager = { orgId: harvin, userId: alex, role: 'manager' };
-  owner = { orgId: harvin, userId: mark, role: 'owner' };
+  manager = { orgId: evergreen, userId: alex, role: 'manager' };
+  owner = { orgId: evergreen, userId: mark, role: 'owner' };
   otherManager = { orgId: lakeview, userId: lee, role: 'manager' };
   propertyId = await withOrg(db, manager, async (tx) => {
-    const [p] = await tx.insert(properties).values({ orgId: harvin, displayId: await nextDisplayId(tx, harvin, 'PROP'), street: '2214 Cedar Hollow Ln', city: 'Maple Valley', state: 'WA', zipcode: '98038' }).returning();
+    const [p] = await tx.insert(properties).values({ orgId: evergreen, displayId: await nextDisplayId(tx, evergreen, 'PROP'), street: '2214 Cedar Hollow Ln', city: 'Maple Valley', state: 'WA', zipcode: '98038' }).returning();
     return p!.id;
   });
 });
@@ -41,7 +41,7 @@ describe('ledger', () => {
     expect(await svc.ownerBalance(manager, propertyId)).toBe(345000);
   });
 
-  it('nets expenses and payouts the way Harvin statements did', async () => {
+  it('nets expenses and payouts the way legacy statements did', async () => {
     await svc.post(manager, { kind: 'management_fee', amountCents: 27600, propertyId, entryDate: '2026-12-05', period });
     await svc.post(manager, { kind: 'owner_disbursement', amountCents: 300000, propertyId, entryDate: '2026-12-06', period });
     expect(await svc.ownerBalance(manager, propertyId)).toBe(345000 - 27600 - 300000);

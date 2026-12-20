@@ -1,12 +1,12 @@
 /**
  * Rent schedule: which months are due, which are in their grace period, which are overdue,
- * and what late fee applies. Ported from harvinproperties-app server/lib/rentSchedule.js,
+ * and what late fee applies. Ported from the legacy app's server/lib/rentSchedule.js,
  * pinned by test/schedule.test.ts against that code's real output.
  *
- * Deliberate changes from Harvin:
+ * Deliberate changes from the legacy app:
  * - Money is integer cents; a percent late fee keeps its cents instead of rounding to dollars.
  * - Dates are calendar dates (YYYY-MM-DD) in the organization's time zone, never server time.
- * - The schedule ends at the lease end (Harvin ran every lease to December 2027); a month to
+ * - The schedule ends at the lease end (the legacy app ran every lease to December 2027); a month to
  *   month lease runs 12 months past the current month.
  */
 export interface LeaseTerms {

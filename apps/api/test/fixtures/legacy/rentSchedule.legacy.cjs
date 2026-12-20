@@ -1,4 +1,4 @@
-// Verbatim copy of harvinproperties-app/server/lib/rentSchedule.js (Dec 2026), kept only to
+// Verbatim copy of the legacy app's server/lib/rentSchedule.js (Dec 2026), kept only to
 // generate golden fixtures. Keyhold's port lives in src/modules/charges/schedule.ts.
 function buildRentSchedule(tenant) {
   const now   = new Date();

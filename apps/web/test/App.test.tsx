@@ -12,7 +12,7 @@ const props = [
   { id: 'p1', displayId: 'PROP-2026-0001', street: '2214 Cedar Hollow Ln', city: 'Maple Valley', state: 'WA', zipcode: '98038', type: 'house', bedrooms: 4, bathrooms: 2.5, rentCents: 345000, status: 'occupied' },
   { id: 'p2', displayId: 'PROP-2026-0002', street: '902 Pine Crest Dr', city: 'Issaquah', state: 'WA', zipcode: '98027', type: 'house', bedrooms: 3, bathrooms: 2, rentCents: 399000, status: 'available' },
 ];
-const me = (role: string) => ({ user: { id: 'u1', email: 'a@x.test', firstName: 'Alex', lastName: 'Moreno' }, memberships: [{ orgId: 'o1', orgName: 'Harvin Properties', role }] });
+const me = (role: string) => ({ user: { id: 'u1', email: 'a@x.test', firstName: 'Alex', lastName: 'Moreno' }, memberships: [{ orgId: 'o1', orgName: 'Evergreen Rentals', role }] });
 
 beforeEach(() => {
   localStorage.clear();
@@ -41,8 +41,8 @@ const signInAsManager = async () => {
 describe('signing in', () => {
   it('asks a signed out person to sign in, then shows their dashboard', async () => {
     await signInAsManager();
-    expect(calls[0]).toMatchObject({ method: 'POST', path: '/api/auth/dev-token', body: { email: 'alex@harvin.test' } });
-    expect(screen.getByText('Harvin Properties')).toBeInTheDocument();
+    expect(calls[0]).toMatchObject({ method: 'POST', path: '/api/auth/dev-token', body: { email: 'alex@evergreen.test' } });
+    expect(screen.getByText('Evergreen Rentals')).toBeInTheDocument();
     expect(await screen.findByText('1 of 2 homes occupied')).toBeInTheDocument();
   });
 

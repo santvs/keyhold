@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Role } from '@keyhold/contracts';
+import { brand } from '@keyhold/brand';
 import { Icon } from '../lib/icons';
 import { groupsOf, labelFor, sectionsFor } from '../registry/modules';
 
@@ -14,7 +15,7 @@ export function AppShell({ role, view, kicker, title, initials, onNavigate, onSi
   return (
     <div className="app">
       <nav className="rail" aria-label="All sections">
-        <div className="brand serif"><Icon name="key" size={24} />Keyhold</div>
+        <div className="brand serif"><Icon name="key" size={24} />{brand.name}</div>
         <button onClick={() => onNavigate('home')} {...current('home')}><Icon name="grid" />Dashboard</button>
         {groupsOf(secs).map((g) => (
           <div key={g} style={{ display: 'contents' }}>

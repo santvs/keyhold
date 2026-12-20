@@ -25,7 +25,7 @@
         }
       ]
     },
-    "harvin": {
+    "legacy": {
       "schedule": [
         {
           "month": 3,
@@ -378,7 +378,7 @@
       "gracePeriodDays": 5,
       "lateFeePercent": 5
     },
-    "harvin": {
+    "legacy": {
       "schedule": [
         {
           "month": 6,
@@ -689,7 +689,7 @@
       "gracePeriodDays": 3,
       "lateFeePercent": 10
     },
-    "harvin": {
+    "legacy": {
       "schedule": [
         {
           "month": 9,
@@ -958,7 +958,7 @@
       "gracePeriodDays": 0,
       "lateFeeAmount": 50
     },
-    "harvin": {
+    "legacy": {
       "schedule": [
         {
           "month": 11,
@@ -1199,7 +1199,7 @@
       "gracePeriodDays": 5,
       "lateFeeAmount": 100
     },
-    "harvin": {
+    "legacy": {
       "schedule": [
         {
           "month": 12,
@@ -1425,7 +1425,7 @@
       "rentDueDay": 1,
       "gracePeriodDays": 5
     },
-    "harvin": {
+    "legacy": {
       "schedule": [
         {
           "month": 2,

@@ -1,4 +1,4 @@
-/* Keyhold design tokens and shared styles, ported from docs/design/01-portal-hybrid-dashboard.html.
+/* Design tokens and shared styles, ported from docs/design/01-portal-hybrid-dashboard.html.
    Brand = navy + brass accent. Tile tones carry meaning: money (brass), repairs (sage),
    leases and documents (slate), needs you now (oxblood). */
 :root {

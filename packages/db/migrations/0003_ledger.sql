@@ -1,4 +1,4 @@
--- Double entry ledger. Harvin's 15 LedgerTransaction types become entry kinds whose lines
+-- Double entry ledger. The legacy app's 16 LedgerTransaction types become entry kinds whose lines
 -- always balance; the database refuses an entry that does not, and lines can never be edited.
 
 -- Foreign key checks ignore row level security, so ledger rows reference (org_id, id) pairs:

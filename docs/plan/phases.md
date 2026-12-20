@@ -1,6 +1,6 @@
 # Keyhold build plan
 
-Keyhold is built in five phases. Each phase ends at a gate that must pass before the next one starts, so every money flow is proven on Harvin Properties' own homes before outside customers pay for it.
+Keyhold is built in five phases. Each phase ends at a gate that must pass before the next one starts, so every money flow is proven on Evergreen Rentals' own homes before outside customers pay for it.
 
 Architecture: [docs/architecture.md](../architecture.md). Visual direction: [docs/design](../design) (the hybrid dashboard, `01-portal-hybrid-dashboard.html`, is the chosen design; `02-marketing-home.html` is the public site).
 
@@ -9,7 +9,7 @@ Architecture: [docs/architecture.md](../architecture.md). Visual direction: [doc
 - **Test first.** Each feature starts with a failing test (Vitest), then the code. Money and permission rules get tests before anything else.
 - **Real database in tests.** Integration tests run against a real PostgreSQL, never mocks, and every module has a test proving one organization cannot see another's rows.
 - **Verify before done.** A task is done only when `pnpm test`, `pnpm typecheck` and `pnpm build` pass and the screen has been looked at in a browser (Playwright end to end tests from Phase 1).
-- **Port, don't copy.** Logic from `harvinproperties-app` is ported to TypeScript with tests that pin its current behavior first, then cleaned up (integer cents, organization scoping, no time zone drift).
+- **Port, don't copy.** Logic from the legacy app is ported to TypeScript with tests that pin its current behavior first, then cleaned up (integer cents, organization scoping, no time zone drift).
 - **Motion.** Follow the motion rules in `packages/ui`: one staggered entrance per screen, counting numbers and drawn rings on first load, sheets that slide, a pop when a tile is added, and everything off under "reduce motion".
 
 ## Phases at a glance
@@ -17,9 +17,9 @@ Architecture: [docs/architecture.md](../architecture.md). Visual direction: [doc
 | Phase | Goal | Rough length (one full time developer) | Gate to move on |
 | --- | --- | --- | --- |
 | 0 Foundations | Repo, database with data walls, API skeleton, portal shell with tile dashboard | 3 weeks | Isolation tests pass; portal shell runs |
-| 1 Core for landlords | Homes, tenants, leases, rent, ledger, payments, repairs, messages | 8 weeks | Harvin collects one month of rent in Keyhold |
+| 1 Core for landlords | Homes, tenants, leases, rent, ledger, payments, repairs, messages | 8 weeks | The pilot customer collects one month of rent in Keyhold |
 | 2 Owners and managers | Owner portal, statements, payouts, Manager plan, lease builder, e signatures, inspections | 6 weeks | Owner statements match the old app for two months |
-| 3 Public launch | Marketing site, self serve sign up, billing, imports, AI assistant, help | 4 weeks | First 10 paying customers outside Harvin |
+| 3 Public launch | Marketing site, self serve sign up, billing, imports, AI assistant, help | 4 weeks | First 10 paying customers beyond the pilot customer |
 | 4 Scale | Performance, analytics, integrations, native app | Ongoing | Driven by load and customer asks |
 
 Part time, roughly double the lengths.
@@ -30,7 +30,7 @@ Part time, roughly double the lengths.
 
 **Goal:** a working skeleton where every later feature plugs in, with customer data walls proven by tests.
 
-| Area | Work | Harvin source to reuse |
+| Area | Work | Legacy source to reuse |
 | --- | --- | --- |
 | Repo | pnpm workspaces + Turborepo; `apps/api`, `apps/web`, `packages/db`, `packages/contracts`, `packages/ui`; shared TypeScript config; CI workflow | n/a |
 | Database | Drizzle schema: organizations, users, memberships, owners, properties, tenants; row level security on every table; `keyhold_app` limited role | `models/User.js`, `Landlord.js`, `PropertyListing.js`, `Tenant.js` (fields) |
@@ -55,9 +55,9 @@ Part time, roughly double the lengths.
 
 ## Phase 1: Core for landlords
 
-**Goal:** a landlord can run their homes end to end, and Harvin collects real rent through Keyhold.
+**Goal:** a landlord can run their homes end to end, and the pilot customer collects real rent through Keyhold.
 
-| Module | Work | Harvin source to reuse |
+| Module | Work | Legacy source to reuse |
 | --- | --- | --- |
 | Portfolio | Properties and units with listing details, owners and ownership shares | `models/PropertyListing.js`, `routes/properties.js`, `routes/admin/properties.js`, `landlords.js` |
 | Residents | Tenants, households, occupants, invites | `models/Tenant.js`, `routes/admin/tenants.js`, `lib/inviteUser.js` |
@@ -74,9 +74,9 @@ Part time, roughly double the lengths.
 
 **Not carried over:** bank account and routing numbers stored on `User` (Stripe holds these now); base64 files in MongoDB; the manual payment handles move to a separate payment settings table.
 
-**Tests:** rent schedule matches Harvin's current output for every existing tenant; every ledger template balances; duplicate Stripe webhooks post once; reminders never send twice for the same month; end to end: tenant pays rent, ledger posts, receipt sends, dashboard tile updates.
+**Tests:** rent schedule matches the legacy app's current output for every existing tenant; every ledger template balances; duplicate Stripe webhooks post once; reminders never send twice for the same month; end to end: tenant pays rent, ledger posts, receipt sends, dashboard tile updates.
 
-**Gate:** Harvin Properties collects one full month of rent in Keyhold, and the ledger matches the bank deposit.
+**Gate:** Evergreen Rentals collects one full month of rent in Keyhold, and the ledger matches the bank deposit.
 
 ---
 
@@ -84,7 +84,7 @@ Part time, roughly double the lengths.
 
 **Goal:** managers can run homes for other owners, and owners see their money clearly.
 
-| Module | Work | Harvin source to reuse |
+| Module | Work | Legacy source to reuse |
 | --- | --- | --- |
 | Owner portal | Owner dashboard tiles, properties, approvals of repair quotes | `OwnerPortal.jsx`, `routes/owner.js` |
 | Statements | Monthly owner statements with management fee, reserves, net to owner | `models/MonthlyStatement.js`, `rebuildStatement()` in `routes/ledger.js`, `OwnerFinancePanel.jsx` |
@@ -111,13 +111,13 @@ Part time, roughly double the lengths.
 | Sign up and onboarding | Four step sign up, getting started checklist, help center | hybrid prototype |
 | Subscriptions | Stripe Billing: Solo (free), Landlord, Portfolio, Manager (metered by home count); entitlements; trials | pricing decisions |
 | Auth provider | Replace development tokens with a managed provider (organizations, invites, MFA) | n/a |
-| Imports | Spreadsheet import; one time migration of Harvin's MongoDB data | `scripts/migrateProperties.js`, `auditDB.js` for checks |
+| Imports | Spreadsheet import; one time migration of the pilot customer's MongoDB data | `scripts/migrateProperties.js`, `auditDB.js` for checks |
 | AI assistant | Repair triage, drafted reminders, lease summaries, morning brief, Ask Keyhold, usage limits | `lib/templateAI.js`, `inspectionPhotoAI.js` |
 | Mobile | Installable web app, push notifications | n/a |
 
 **Tests:** sign up to first rent payment end to end; plan limits enforced; AI tools refuse data outside the caller's organization.
 
-**Gate:** 10 paying customers outside Harvin, with no data incidents.
+**Gate:** 10 paying customers beyond the pilot customer, with no data incidents.
 
 ---
 

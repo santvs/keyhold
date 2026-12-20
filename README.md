@@ -26,6 +26,10 @@ pnpm --filter @keyhold/web dev             # portal on http://localhost:5173
 
 Sign in with any seeded account: Alex (manager), Mark (owner), Priya (tenant) or Lee (a manager in a second organization, to see the data walls).
 
+## Renaming the product
+
+The product name, tagline and theme color live in `packages/brand/brand.json`. Change it there and the portal, page title and API logs follow. A test fails if the name is hard coded anywhere in app code.
+
 ## Tests
 
 ```bash
@@ -41,6 +45,7 @@ pnpm build
 | `apps/api` | Express + TypeScript API, one folder per domain module |
 | `apps/web` | React + Vite portal; `src/registry/modules.tsx` declares every section and tile |
 | `packages/db` | SQL migrations, Drizzle schema, `withOrg` data wall wrapper, display IDs |
+| `packages/brand` | Product name and theme color (`brand.json`) |
 | `packages/contracts` | Zod schemas and types shared by API and portal |
 | `infra` | Local Postgres and Redis |
 | `docs` | Architecture, plan, design prototypes |

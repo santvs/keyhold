@@ -16,9 +16,9 @@ async function addProperty(orgId: string, street: string) {
 
 beforeAll(async () => {
   db = await freshDatabase();
-  orgA = await createOrganization(db, 'Harvin Properties');
+  orgA = await createOrganization(db, 'Evergreen Rentals');
   orgB = await createOrganization(db, 'Lakeview Holdings');
-  userA = await createUser(db, { email: 'alex@harvin.test', firstName: 'Alex', lastName: 'Moreno' });
+  userA = await createUser(db, { email: 'alex@evergreen.test', firstName: 'Alex', lastName: 'Moreno' });
   await addMember(db, orgA, userA, 'manager');
   await addProperty(orgA, '2214 Cedar Hollow Ln');
   propB = (await addProperty(orgB, '18 Lakeview Ct')).id;
@@ -56,7 +56,7 @@ describe('customer data walls', () => {
       orgs: await tx.select().from(organizations),
     }));
     expect(result.members.map((m) => m.orgId)).toEqual([orgA]);
-    expect(result.orgs.map((o) => o.name)).toEqual(['Harvin Properties']);
+    expect(result.orgs.map((o) => o.name)).toEqual(['Evergreen Rentals']);
   });
 
   it('resets the organization when the transaction ends', async () => {

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@keyhold/brand": "workspace:*",
     "@keyhold/contracts": "workspace:*",
     "@keyhold/db": "workspace:*",
     "drizzle-orm": "^0.44.0",

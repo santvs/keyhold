@@ -1,5 +1,5 @@
 /**
- * Posting templates: each ledger kind (the transaction types of the app Keyhold replaces) becomes
+ * Posting templates: each ledger kind (the transaction types of the legacy app) becomes
  * balanced debit and credit lines. The ledger is kept per property from the owner's side, so
  * "owner balance" is income minus expenses minus payouts, the same net the old statements showed.
  *
@@ -35,7 +35,7 @@ const TEMPLATES: Record<LedgerKind, [Account, Account]> = {
   owner_refund: ['owner_distributions', 'cash'],
 };
 
-export const HARVIN_TYPES = Object.keys(TEMPLATES) as LedgerKind[];
+export const LEGACY_TYPES = Object.keys(TEMPLATES) as LedgerKind[];
 
 export function linesFor(kind: LedgerKind, amountCents: number): Line[] {
   if (!Number.isInteger(amountCents) || amountCents <= 0) throw new Error('Amount must be a positive number of cents');

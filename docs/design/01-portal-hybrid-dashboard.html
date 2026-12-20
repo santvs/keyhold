@@ -498,7 +498,7 @@ let OS=0;const OD={kind:'manager',plan:'Team'};
 const OSTEPS=[
  ()=>`<h2 class="serif">Run your rentals in one place</h2><p class="lead">Free for 30 days. No card needed. Tenants and owners always use it free.</p>
   <div class="field">Work email<input id="oemail" type="email" autocomplete="email" placeholder="you@company.com"></div>
-  <div class="field">Business name<input id="obiz" autocomplete="organization" placeholder="Harvin Properties"></div>
+  <div class="field">Business name<input id="obiz" autocomplete="organization" placeholder="Evergreen Rentals"></div>
   <p style="font-size:14px;font-weight:600;margin:6px 0 8px">How do you work?</p>
   ${[['manager','people','I manage homes for owners','Collect rent, pay owners, run repairs'],['owner','home','I own and rent out my homes','Self-manage one or more rentals']].map(([k,g,t,sub])=>`<button class="choice" data-kind="${k}" aria-pressed="${OD.kind==k}"><span class="g">${ic(g)}</span><span><b>${t}</b><br><span style="color:var(--soft);font-size:14px">${sub}</span></span></button>`).join('')}`,
  ()=>`<h2 class="serif">Add your first home</h2><p class="lead">Start typing and pick the address. We fill in beds, baths and square feet from public records.</p>

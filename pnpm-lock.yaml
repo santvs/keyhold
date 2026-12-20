@@ -17,6 +17,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@keyhold/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
       '@keyhold/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -63,6 +66,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@keyhold/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
       '@keyhold/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -100,6 +106,18 @@ importers:
       vite:
         specifier: ^6.3.0
         version: 6.4.6(@types/node@22.20.8)(tsx@4.23.16)
+      vitest:
+        specifier: ^3.2.0
+        version: 3.2.7(@types/node@22.20.8)(jsdom@26.1.0)(tsx@4.23.16)
+
+  packages/brand:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.8
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
       vitest:
         specifier: ^3.2.0
         version: 3.2.7(@types/node@22.20.8)(jsdom@26.1.0)(tsx@4.23.16)

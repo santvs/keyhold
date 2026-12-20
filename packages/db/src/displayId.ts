@@ -5,7 +5,7 @@ export type DisplayPrefix = 'OWN' | 'PROP' | 'TEN' | 'TXN';
 
 /**
  * Next human readable number for an organization, such as PROP-2026-0001.
- * Ported from harvinproperties-app models/Counter.js, now per organization and done in one
+ * Ported from the legacy app models/Counter.js, now per organization and done in one
  * atomic upsert, so two requests at once can never receive the same number.
  */
 export async function nextDisplayId(tx: Tx, orgId: string, prefix: DisplayPrefix, year = new Date().getFullYear()): Promise<string> {
