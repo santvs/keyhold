@@ -49,7 +49,7 @@ Part time, roughly double the lengths.
 - [ ] Move design tokens and shared components from `apps/web/src/styles` into `packages/ui` (needed once `apps/site` exists)
 - [ ] Lint rule that blocks imports between modules other than `service.ts`
 - [ ] Save dashboard layouts to the `dashboard_layouts` table instead of the browser
-- [ ] Confirm CI passes on GitHub
+- [x] Confirm CI passes on GitHub (passed on the Phase 0 pull request)
 
 ---
 
